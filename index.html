@@ -1,0 +1,90 @@
+<!doctype html><html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0a1019"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https://raw.githubusercontent.com; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>SinGame · 제작 현황</title><style>
+
+*{box-sizing:border-box}body{margin:0;background:#0a1019;color:#f0f4fc;font:14px/1.5 "Malgun Gothic",system-ui,sans-serif;letter-spacing:-.025em;word-break:keep-all;font-variant-numeric:tabular-nums}
+main{max-width:960px;margin:auto;padding:20px 16px 40px}header,.row,summary{display:flex;align-items:center;justify-content:space-between;gap:8px}header{padding:0 2px 18px}h1{font-size:21px;margin:0;font-weight:800;letter-spacing:-.04em}header>div{flex:1}svg{width:36px;height:42px;margin-right:4px}
+small,.muted,p{color:#a9b8ce;font-size:12px}small{display:block}p{line-height:1.65;margin:9px 0 0}h2{margin:0;font-size:15px}section{background:#141e2d;border:1px solid #253349;border-radius:18px;padding:16px;margin-bottom:12px;break-inside:avoid}summary{cursor:pointer;list-style:none;min-height:44px}summary::-webkit-details-marker{display:none}summary:focus-visible{outline:2px solid #74e1d3}summary::after{content:'›';font:20px Arial;color:#99adc8}details[open]>summary::after{transform:rotate(90deg)}
+.badge,.tag{font-size:11px;font-weight:700;border-radius:7px;padding:4px 8px;white-space:nowrap}.badge{color:#ffbd82;background:#38251f}.tag{color:#bdcde8;background:#26344b}.done,.ok{color:#69e5c2;background:#123732}.blocked{color:#ffb890;background:#47251f}.running{color:#b4d5ff;background:#163660}
+.limit{background:linear-gradient(115deg,#192334 35%,#2b2025)}.limit .tall{align-items:baseline;margin-top:6px;color:#ffc18d}.tall strong{font:700 48px/1.24 Arial;letter-spacing:-.05em}i{font:600 15px system-ui;letter-spacing:0}.tall b{font-size:13px}.rail{height:9px;border-radius:9px;background:#465065;margin:3px 0 10px;overflow:hidden}.rail div{height:100%;background:linear-gradient(90deg,#ebb55f,#ff9265);border-radius:9px}.other{border-top:1px solid #354051;margin-top:14px;padding-top:11px}.other div+div{margin-top:7px}.other small{font-size:12px;text-align:right}.other b{font-size:13px}
+.metrics{display:flex;text-align:center;margin-top:14px}.metrics>div{flex:1;border-right:1px solid #2a3952}.metrics>div:last-child{border:0}.metrics b{font-size:22px}.metrics>div:first-child b{color:#6ae2c2}.check{padding:12px 0 0;margin:14px 0 0;border-top:1px solid #2a3952}.check p{margin:4px 0 0}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:12px 0}.bucket{padding:11px;background:#0e1724;border-radius:12px}.bucket[open]{grid-column:1/-1}.bucket summary{display:grid;grid-template-columns:1fr auto;gap:0}.bucket small{grid-column:1/-1}.bucket strong{font-size:24px;letter-spacing:-.03em}
+.codex strong,.codex .icon{color:#75dbf5}.claude strong,.claude .icon{color:#ffc4a0}.simple{padding:0 3px}.simple b{flex:1}.numbers{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin:8px 0}.numbers div{padding:8px;border-radius:7px;background:#1d2b3e;font-size:11px;color:#b4c6dd}.numbers b{font-size:13px;color:#f0f4fc;display:block}.agent{border-top:1px solid #27354a}.agent summary{padding:10px 0}.agent[open]{padding-bottom:12px}.agent:first-of-type{margin-top:10px}.icon{display:grid;place-items:center;border-radius:10px;width:34px;height:34px;background:#1e3648;font:bold 12px Arial}.claude .icon{background:#372d2a}.person{flex:1}.person small{font-size:11px}.tokens{font:600 13px system-ui;margin-right:3px}footer{color:#8da0ba;font-size:11px;text-align:center;padding-top:4px}
+@media(min-width:760px){.grid{display:grid;grid-template-columns:1fr 1.2fr;gap:14px}main{padding-top:36px}section{padding:20px}.grid>section{align-self:start}}
+@media(max-width:365px){main{padding:14px 9px}section{padding:12px}summary{gap:6px}.icon{display:none}header small{font-size:10px}.row small{font-size:11px}h1{font-size:18px}.bucket strong{font-size:19px}}
+.other article+article{margin-top:12px;padding-top:12px;border-top:1px solid #394350}.meter{height:6px;border-radius:6px;background:#465065;overflow:hidden}.meter span{height:100%;display:block;background:#76b8ff;border-radius:6px}.fable .meter span{background:#b399ff}.grok .meter span{background:#e8a64c}.other article>small{font-size:11px;margin-top:2px}.expired .meter,.expired .row:nth-of-type(3),.expired>small{display:none}
+
+button{font:inherit;background:#1d2b3e;border:1px solid #354459;color:#dce7f8;border-radius:12px;min-height:44px;padding:0 13px;cursor:pointer}
+button:disabled{opacity:.6}header small{font-size:11px}.row.tall{margin-top:4px}.limit .tall strong{font-size:40px} .other article>small{font-size:11px}
+h2{font-size:16px}.grid>section{align-self:start}#message{font-size:12px;padding:9px 4px 14px;margin:-10px 0 0;color:#9eb2c9}#message.error{color:#ffc298}.bucket summary{display:grid}.bucket strong{font-size:22px}.numbers b{overflow-wrap:anywhere}summary:focus{outline-offset:2px}.active{color:#73e7cc}#board[hidden]{display:none}.limit{background:linear-gradient(135deg,#172538,#172030)}.rail div{transition:width .2s}.person{min-width:0}
+</style></head>
+<body><main><header><svg viewBox="0 0 36 42" aria-hidden="true"><path fill="none" stroke="#ecc589" stroke-width="1.8" d="M18 2 34 11 34 30 18 40 2 30 2 11Z"/><path fill="#ffcb82" d="M25 6 8 23h9l-6 13 18-19h-9z"/></svg>
+<div><h1>SinGame</h1><small id="stamp">제작 현황 · 한국 시간</small></div><button id="reload">새로고침</button></header>
+<div id="message" role="status">최신 집계를 불러오는 중…</div>
+<div id="board" class="grid" hidden><div>
+<section class="limit"><div class="row"><h2>AI 주간 한도</h2><small>본업 포함 · 계정 전체</small></div><div class="other" id="limits"></div></section>
+<section><div class="row"><h2>작업 대기열</h2><small>등록된 작업 기준</small></div><div class="metrics" id="jobs"></div><div class="check"><div class="row"><b>Unity 통합 시험</b><span id="test" class="tag"></span></div><p id="check"></p></div></section>
+<section><div class="row"><h2>서브 에이전트 사용량</h2><small>누적 토큰</small></div><div id="groups" class="cards"></div><div id="main"></div>
+<p>등록된 세션의 누적 토큰에 캐시가 포함됩니다. 메인 대화는 별도로 집계합니다. 토큰 수와 구독 소진율은 기준이 다릅니다.</p></section></div>
+<section><div class="row"><h2>담당별 현황</h2><small>최근 작업 · 누적 토큰</small></div><p>각 담당을 누르면 토큰 내역이 열립니다.</p><div id="agents"></div></section></div>
+<footer>PC 로그인 중 5분마다 변경 확인 · 읽기 전용<br>마지막 변경 시각은 PC 접속 여부를 나타내지 않습니다.</footer></main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const labels=['완료','진행','대기','검토','보류','취소','미배정'], keys=['art','motion','vfx','sfx','bgm','qa','combat','content','systems'];
+const names=['원화','모션','이펙트','효과음','배경음악','품질 검사','전투','콘텐츠','시스템'];
+const icons=['AR','MO','FX','SE','BG','QA','CB','CT','SY'];
+const models=['GPT 6.3 Astra','GPT 6.2 Sol','GPT 6.3 Astra','GPT 6 Luna','GPT 6 Luna','GPT 6.2 Sol','Claude Opus','Claude Sonnet','Claude Sonnet'];
+const quotas=['Codex','Claude · 모든 모델','Fable 전용','Grok Premium'];
+const colors=['#69e5c2','#76b8ff','#b399ff','#ffac60'];
+const clock=sec=>new Date(sec*1000+32400000).toISOString().slice(5,16).replace('-','/').replace('T',' ');
+const short=n=>n==null?'—':n>=1e6?(n/1e6).toFixed(2)+'M':n>=1e3?(n/1e3).toFixed(1)+'K':String(n);
+function el(parent,tag,cls,txt){const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;parent.appendChild(e);return e}
+function limits(data){
+ $('limits').replaceChildren();
+ quotas.forEach((name,i)=>{
+ const q=data.limits[i], a=el($('limits'),'article'),r=el(a,'div','row');el(r,'b','',name);
+ if(!q||q[2]*1000<=Date.now()){el(r,'small','','새 한도 확인 필요');return}
+ const [left,ts,reset]=q;const v=el(r,'b','',left+'% 남음');v.style.color=left<20?'#ff9869':colors[i];
+ const fill=el(el(a,'div','meter'),'span');fill.style.width=(100-left)+'%';fill.style.background=colors[i];
+ const info=el(a,'div','row');el(info,'small','',(100-left)+'% 사용');el(info,'small','',clock(reset)+' 초기화');
+ el(a,'small','',clock(ts)+(i?' 수동 입력':' 기록 확인'))
+ })
+}
+function detail(container,key,style,data,draw,open){
+ const box=el(container,'details',style);box.dataset.key=key;box.open=open.has(key);draw(el(box,'summary'),short(data?.[0]));
+ if(!data){el(box,'small','','수집 기록 없음');return}
+ const grid=el(box,'div','numbers');
+ ;['총 토큰','캐시 읽기','출력','캐시 쓰기'].forEach((k,i)=>el(el(grid,'div','',k),'b','',data[i].toLocaleString('ko-KR')))
+}
+let latest;
+function render(x){
+ const open=new Set(Array.from(document.querySelectorAll('details[open]'),n=>n.dataset.key));
+ $('stamp').textContent='최근 갱신 '+clock(x.time)+' KST';
+ limits(x);for(const id of ['jobs','groups','main','agents'])$(id).replaceChildren()
+ x.jobs.forEach((v,i)=>{if(i===5&&!v)return;const b=el($('jobs'),'div');el(b,'b','',v);el(b,'small','',labels[i])});
+ $('test').textContent=x.test[0]?'6/6 통과':'확인 필요';$('test').className=x.test[0]?'tag ok':'tag blocked';
+ $('check').textContent='9개 세션 동시 실행 '+x.test[1]+'초 · '+(x.test[2]?'효과음 지연 검출 후 복구 통과':'재검사 필요');
+ for(const j of [0,1]){const part=(j?x.roles.slice(6):x.roles.slice(0,6)).map(r=>r[1]).filter(Boolean);
+ const sum=part.length?part.reduce((a,b)=>a.map((v,i)=>v+b[i]),[0,0,0,0]):null;
+ detail($('groups'),'group'+j,'bucket '+(j?'claude':'codex'),sum,(s,n)=>{el(s,'small','',(j?'Claude Code':'Codex')+' · '+part.length+'개');el(s,'strong','',n)},open)}
+ detail($('main'),'producer','',x.main,(s,n)=>{el(s,'b','','메인 대화 · 별도 집계');el(s,'span','',n)},open)
+ x.roles.forEach(([status,u],i)=>detail($('agents'),keys[i],'agent '+(i<6?'codex':'claude'),u,(s,n)=>{
+ el(s,'span','icon',icons[i]);const person=el(s,'span','person');el(person,'b','',names[i]);el(person,'small','',models[i]);el(s,'b','tokens',n);el(s,'span','tag '+['done','running','queued','review','blocked','cancelled','idle'][status],labels[status])},open))
+ $('board').hidden=false
+}
+async function load(){
+ if($('reload').disabled)return;
+ $('reload').disabled=true;
+ try {
+ const url='https://raw.githubusercontent.com/noelzina/singame-dashboard/live/status.json?v='+Math.floor(Date.now()/60000);
+ const r=await fetch(url,{cache:'no-store',credentials:'omit',signal:AbortSignal.timeout(16000)});
+ if(!r.ok)throw Error('source');const v=await r.json();if(v.version!==1||v.roles.length!==9)throw Error('format');
+ if(!latest||latest.time<v.time){render(v);latest=v}
+ $('message').className='';$('message').textContent='공개 요약 · '+clock(Date.now()/1000)+' 조회'
+ }catch(e){$('message').className='error';$('message').textContent=latest?'갱신 실패 · 직전 집계를 표시합니다.':'데이터를 불러오지 못했습니다. 잠시 후 새로고침해 주세요.'}
+ finally{$('reload').disabled=false}
+}
+$('reload').onclick=load;load();setInterval(()=>{if(latest)limits(latest);if(!document.hidden)load()},60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()})
+</script></body></html>
+
