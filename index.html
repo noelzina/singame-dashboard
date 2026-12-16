@@ -17,11 +17,11 @@ small,.muted,p{color:#a9b8ce;font-size:12px}small{display:block}p{line-height:1.
 button{font:inherit;background:#1d2b3e;border:1px solid #354459;color:#dce7f8;border-radius:12px;min-height:44px;padding:0 13px;cursor:pointer}
 button:disabled{opacity:.6}header small{font-size:11px}.row.tall{margin-top:4px}.limit .tall strong{font-size:40px} .other article>small{font-size:11px}
 h2{font-size:16px}.grid>section{align-self:start}#message{font-size:12px;padding:9px 4px 14px;margin:-10px 0 0;color:#9eb2c9}#message.error{color:#ffc298}.bucket summary{display:grid}.bucket strong{font-size:22px}.numbers b{overflow-wrap:anywhere}summary:focus{outline-offset:2px}.active{color:#73e7cc}#board[hidden]{display:none}.limit{background:linear-gradient(135deg,#172538,#172030)}.rail div{transition:width .2s}.person{min-width:0}
-</style></head>
+#desk{box-sizing:border-box;margin:0 0 14px;padding:13px 15px;border:1px solid #4c4a40;border-radius:14px;background:#202635;color:#f8d79b;font-size:14px;font-weight:700;text-decoration:none}#desk small{font-size:11px;color:#c7d3e3}#desk:hover,#desk:focus-visible{border-color:#efc57c}</style></head>
 <body><main><header><svg viewBox="0 0 36 42" aria-hidden="true"><path fill="none" stroke="#ecc589" stroke-width="1.8" d="M18 2 34 11 34 30 18 40 2 30 2 11Z"/><path fill="#ffcb82" d="M25 6 8 23h9l-6 13 18-19h-9z"/></svg>
 <div><h1>SinGame</h1><small id="stamp">제작 현황 · 한국 시간</small></div><button id="reload">새로고침</button></header>
 <div id="message" role="status">최신 집계를 불러오는 중…</div>
-<div id="board" class="grid" hidden><div>
+<a id="desk" class="row" rel="noreferrer" href="https://github.com/noelzina/sinGame/issues/1"><span>작업 지시 · 검수함</span><small>GitHub 로그인　↗</small></a><div id="board" class="grid" hidden><div>
 <section class="limit"><div class="row"><h2>AI 주간 한도</h2><small>본업 포함 · 계정 전체</small></div><div class="other" id="limits"></div></section>
 <section><div class="row"><h2>작업 대기열</h2><small>등록된 작업 기준</small></div><div class="metrics" id="jobs"></div><div class="check"><div class="row"><b>Unity 통합 시험</b><span id="test" class="tag"></span></div><p id="check"></p></div></section>
 <section><div class="row"><h2>서브 에이전트 사용량</h2><small>누적 토큰</small></div><div id="groups" class="cards"></div><div id="main"></div>
